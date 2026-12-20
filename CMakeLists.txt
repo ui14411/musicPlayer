@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(nusicVideoQml LANGUAGES CXX)
+project(AriaPlayer LANGUAGES CXX)
 
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
@@ -24,38 +24,56 @@ qt_standard_project_setup()
 set(PROJECT_SOURCES
     main.cpp
 
-    HeaderFile/LoadlocalMusic.h
-    CPPFile/LoadlocalMusic.cpp
+    Backend/core/app/AppController.h
+    Backend/core/app/AppController.cpp
 
-    HeaderFile/LoadlocalVideo.h
-    CPPFile/LoadlocalVideo.cpp
+    Backend/core/metadata/MusicMetadataReader.h
+    Backend/core/metadata/MusicMetadataReader.cpp
 
-    HeaderFile/PlayMusic.h
-    CPPFile/PlayMusic.cpp
 
-    HeaderFile/PlayDouble.h
-    CPPFile/PlayDouble.cpp
+    Backend/core/settings/SettingsStore.h
+    Backend/core/settings/SettingsStore.cpp
 
-    HeaderFile/AudioSeparator.h
-    CPPFile/AudioSeparator.cpp
 
-    HeaderFile/DoubleEar.h
-    CPPFile/DoubleEar.cpp
+    Backend/core/ui/UiState.h
+    Backend/core/ui/UiState.cpp
 
-    HeaderFile/LoadImage.h
-    CPPFile/LoadImage.cpp
+    Backend/load/model/ModelManager.h
+    Backend/load/model/ModelManager.cpp
 
-    HeaderFile/WebgetCover.h
-    CPPFile/WebgetCover.cpp
+    Backend/load/music/LoadlocalMusic.h
+    Backend/load/music/LoadlocalMusic.cpp
 
-    HeaderFile/AudioAnalyzer.h
-    CPPFile/AudioAnalyzer.cpp
+    Backend/load/video/LoadlocalVideo.h
+    Backend/load/video/LoadlocalVideo.cpp
 
-    HeaderFile/AudioAnalyzerProxy.h
-    CPPFile/AudioAnalyzerProxy.cpp
+    Backend/load/image/LoadImage.h
+    Backend/load/image/LoadImage.cpp
 
-    HeaderFile/InitManage.h
-    CPPFile/InitManage.cpp
+    Backend/load/double_ear/DoubleEar.h
+    Backend/load/double_ear/DoubleEar.cpp
+
+    Backend/play/music/PlayMusic.h
+    Backend/play/music/PlayMusic.cpp
+
+    Backend/play/double_ear/PlayDouble.h
+    Backend/play/double_ear/PlayDouble.cpp
+
+    Backend/audio/separator/AudioSeparator.h
+    Backend/audio/separator/AudioSeparator.cpp
+
+
+    Backend/audio/tasks/AudioTaskService.h
+    Backend/audio/tasks/AudioTaskService.cpp
+
+    Backend/audio/analyzer/AudioAnalyzer.h
+    Backend/audio/analyzer/AudioAnalyzer.cpp
+
+    Backend/audio/analyzer/AudioAnalyzerProxy.h
+    Backend/audio/analyzer/AudioAnalyzerProxy.cpp
+
+    Backend/web/cover/WebgetCover.h
+    Backend/web/cover/WebgetCover.cpp
 )
 
 if(QT_VERSION VERSION_LESS 5.15)
@@ -67,30 +85,44 @@ endif()
 qt_add_executable(${PROJECT_NAME} ${PROJECT_SOURCES})
 
 if(QT_VERSION VERSION_GREATER_EQUAL 6.2)
-    # ui10：Theme.qml 是单例（10 套皮肤的唯一数据源）
-    set_source_files_properties(QmlFile/ui10/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
+    # Theme.qml 是单例（浅色圆润版 · 单套固定界面的唯一配色/字体数据源）
+    set_source_files_properties(QmlFile/theme/Theme.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
     qt_add_qml_module(${PROJECT_NAME}
-        URI nusicvideoqml
+        URI ariaplayer
         VERSION 1.0
         RESOURCE_PREFIX "/qt/qml/"
         QML_FILES
             QmlFile/main.qml
-            QmlFile/Home.qml
-            QmlFile/Play.qml
-            QmlFile/ButtonProgress.qml
-            QmlFile/PlayDouble.qml
-            QmlFile/Splash.qml
-            QmlFile/ui10/Theme.qml
-            QmlFile/ui10/Row10.qml
-            QmlFile/ui10/Ear10.qml
-            QmlFile/ui10/LrcCol10.qml
-            QmlFile/ui10/Disc10.qml
-            QmlFile/ui10/Slide10.qml
-            QmlFile/ui10/TabBtn10.qml
-            QmlFile/ui10/Transport10.qml
-            QmlFile/ui10/Progress10.qml
-            QmlFile/ui10/Info10.qml
+            QmlFile/pages/Home.qml
+            QmlFile/pages/Play.qml
+            QmlFile/pages/PlayDouble.qml
+            QmlFile/components/PlayerBar.qml
+            QmlFile/theme/Theme.qml
+            QmlFile/components/Icon.qml
+            QmlFile/components/Cover.qml
+            QmlFile/components/EqBars.qml
+            QmlFile/components/AppSlider.qml
+            QmlFile/components/EarCard.qml
+            QmlFile/components/ThemedMenuItem.qml
+        RESOURCES
+            QmlFile/assets/icons/i-moon.svg
+            QmlFile/assets/icons/i-search.svg
+            QmlFile/assets/icons/i-back.svg
+            QmlFile/assets/icons/i-fwd.svg
+            QmlFile/assets/icons/i-sliders.svg
+            QmlFile/assets/icons/i-chevron.svg
+            QmlFile/assets/icons/i-layers.svg
+            QmlFile/assets/icons/i-sequential.svg
+            QmlFile/assets/icons/i-prev.svg
+            QmlFile/assets/icons/i-next.svg
+            QmlFile/assets/icons/i-play.svg
+            QmlFile/assets/icons/i-pause.svg
+            QmlFile/assets/icons/i-volume.svg
+            QmlFile/assets/icons/i-clock.svg
+            QmlFile/assets/icons/i-image.svg
+            QmlFile/assets/icons/i-music.svg
+            QmlFile/assets/icons/i-binaural.svg
     )
 endif()
 
@@ -114,11 +146,11 @@ endif()
 
 # ���� FFmpeg ·��
 set(FFMPEG_DIR ${CMAKE_SOURCE_DIR}/FFmpeg)
-target_include_directories(nusicVideoQml PRIVATE 
+target_include_directories(AriaPlayer PRIVATE 
     ${FFMPEG_DIR}/include
 )
 
-target_link_libraries(nusicVideoQml PRIVATE
+target_link_libraries(AriaPlayer PRIVATE
     ${FFMPEG_DIR}/lib/avcodec.lib
     ${FFMPEG_DIR}/lib/avformat.lib
     ${FFMPEG_DIR}/lib/avutil.lib
@@ -127,5 +159,5 @@ target_link_libraries(nusicVideoQml PRIVATE
 
 # ���� ONNX Runtime ·��
 set(ONNXRUNTIME_DIR ${CMAKE_SOURCE_DIR}/ONNXRuntime)
-target_include_directories(nusicVideoQml PRIVATE ${ONNXRUNTIME_DIR}/include)
-target_link_libraries(nusicVideoQml PRIVATE ${ONNXRUNTIME_DIR}/lib/onnxruntime.lib)
+target_include_directories(AriaPlayer PRIVATE ${ONNXRUNTIME_DIR}/include)
+target_link_libraries(AriaPlayer PRIVATE ${ONNXRUNTIME_DIR}/lib/onnxruntime.lib)

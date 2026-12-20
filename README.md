@@ -139,7 +139,7 @@ MusicPlayer_v1.x.x.zip
 解压后：
 
 ```
-nusicVideoQml.exe
+AriaPlayer.exe
 ```
 
 直接运行即可。
@@ -258,14 +258,34 @@ BSD-3-Clause
 musicPlayer/
 
 │
-├── CPPFile/
-│   └── C++ source files
-│
-├── HeaderFile/
-│   └── C++ header files
+├── Backend/
+│   ├── audio/
+│   │   ├── analyzer/   # 频谱：AudioAnalyzer / AudioAnalyzerProxy
+│   │   ├── separator/  # 人声/伴奏分离、环绕、双耳预处理：AudioSeparator
+│   │   └── tasks/      # 任务调度与线程持有：AudioTaskService
+│   ├── core/
+│   │   ├── app/        # 调度层（持有对象 + 启动 + 接线）：AppController
+│   │   ├── metadata/   # 音频元数据读取（FFmpeg）：MusicMetadataReader
+│   │   ├── settings/   # 配置读写（setting.ini）：SettingsStore
+│   │   └── ui/         # 界面状态（遮罩/歌词色/页签/歌词偏移）：UiState
+│   ├── load/
+│   │   ├── music/      # 曲库列表：LoadlocalMusic
+│   │   ├── video/      # 视频列表：LoadlocalVideo
+│   │   ├── image/      # 背景图列表与当前背景：LoadbgImage
+│   │   ├── double_ear/ # 双耳条目列表：DoubleEar
+│   │   └── model/      # ONNX 模型管理：ModelManager
+│   ├── play/
+│   │   ├── music/      # 主播放器：PlayMusic
+│   │   └── double_ear/ # 双耳播放器：PlayDouble
+│   └── web/
+│       └── cover/      # 在线抓封面/歌词：WebgetCover
 │
 ├── QmlFile/
-│   └── Qt Quick UI
+│   ├── main.qml        # 窗口入口
+│   ├── pages/          # 页面：Home / Play / PlayDouble
+│   ├── components/     # 组件：PlayerBar / Cover / Icon / EqBars / AppSlider / EarCard / ThemedMenuItem
+│   ├── theme/          # 主题单例：Theme.qml
+│   └── assets/icons/   # SVG 图标（i-*.svg）
 │
 ├── FFmpeg/
 │   ├── include/        # FFmpeg 头文件
@@ -320,7 +340,7 @@ UVR-MDX-NET-Inst_HQ_3.onnx
 ```
 musicPlayer/
 
-├── nusicVideoQml.exe
+├── AriaPlayer.exe
 │
 └── model/
     └── UVR-MDX-NET-Inst_HQ_3.onnx
@@ -357,7 +377,7 @@ ONNXRuntime_Lib.zip
 
 
 FFmpeg 的运行时 DLL 体积过大（`avcodec-62.dll` 约 92 MB），不入库。
-编译出的程序运行时需要下列 4 个 DLL，放到 `nusicVideoQml.exe` 同目录即可：
+编译出的程序运行时需要下列 4 个 DLL，放到 `AriaPlayer.exe` 同目录即可：
 
 ```
 avcodec-62.dll

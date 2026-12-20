@@ -121,23 +121,24 @@ model/
 # =========================
 # Runtime user data
 # =========================
-music/
-video/
+# 只忽略仓库根目录下的运行期目录，避免误伤 Backend/load/music 等源码目录
+/music/
+/video/
 
-Image/
-cover/
-lrc/
+/Image/
+/cover/
+/lrc/
 
-pureHumanVoice/
-pureAccompaniment/
-surrounding/
+/pureHumanVoice/
+/pureAccompaniment/
+/surrounding/
 
-config/
-HRTF/
+/config/
+/HRTF/
 
-python_exe/
+/python_exe/
 
-[double]music/
+/\[double\]music/
 
 
 # =========================
